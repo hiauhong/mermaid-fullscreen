@@ -16,6 +16,9 @@
 		"Visualization",
 		"Other"
 	],
+	"extensionKind": [
+		"workspace"
+	],
 	"contributes": {
 		"markdown.previewScripts": [
 			"./fullscreen.js"

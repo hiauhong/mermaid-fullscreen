@@ -1,5 +1,7 @@
 # Mermaid Fullscreen for VS Code
 
+> 🇨🇳 中文版 · [English](./README.en.md)
+
 给 VS Code Markdown 预览里的 Mermaid 图加上**全屏查看**功能。
 
 ## 功能

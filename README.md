@@ -1,43 +1,42 @@
 # Mermaid Fullscreen for VS Code
 
-在 VS Code Markdown 预览的 Mermaid 图工具栏上添加第 5 个按钮——**全屏查看**。
+给 VS Code Markdown 预览里的 Mermaid 图加上**全屏查看**功能。
 
-## 效果
+## 功能
 
-VS Code 自带的 Mermaid 预览有 4 个工具按钮（移动、缩小、放大、重置），装了这个扩展后，会在后面多加一个全屏按钮：
+- **工具栏按钮** ⛶ — Mermaid 图右上角 hover 出现
+- **双击全屏** — 直接双击 Markdown 预览里的 Mermaid 图
+- **关闭** — 点背景 / 按 Esc / 双击全屏内任意位置 / 点 ✕
 
-```
-[✋ 拖动]  [🔍-]  [🔍+]  [⛶ 重置]  [⛶ 全屏]（新增）
-```
+### 全屏后支持
 
-点击全屏按钮，SVG 会以**全屏遮罩层**展示，支持：
-- 点击背景 / Esc 关闭
-- 自动适配编辑器 Dark/Light 主题背景色
-- 大图可滚动
+| 操作 | 效果 |
+|---|---|
+| 两指滑动 / 滚轮 | 平移 |
+| 捏合 | 缩放 |
+| 拖拽 | 平移 |
+| ↺ 按钮 | 重置缩放 |
+| 双击 / Esc / ✕ | 关闭全屏 |
 
 ## 安装
 
-### 方法一：复制到扩展目录（推荐）
-
 ```bash
-# 把扩展复制到 VS Code 扩展目录
+# 复制到 VS Code 扩展目录
 cp -r /path/to/mermaid-fullscreen ~/.vscode/extensions/mermaid-fullscreen
 
 # 重启 VS Code
 ```
 
-### 方法二：打包安装
+或者打包成 VSIX：
 
 ```bash
-# 用 vsce 打包
 npx vsce package
-
-# 在 VS Code 中：Extensions → ... → Install from VSIX
+# Extensions → ... → Install from VSIX
 ```
 
 ## 验证
 
-打开任意 Markdown 文件，写一个 Mermaid 图：
+写一个 Mermaid 图，鼠标悬停可以看到 ⛶ 按钮，或者直接双击图全屏。
 
 `````markdown
 ```mermaid
@@ -50,11 +49,10 @@ graph TD
 ```
 `````
 
-鼠标悬停在图上，工具栏右下角多了一个全屏按钮。
-
 ## 原理
 
-- VS Code 的 `mermaid-markdown-features` 扩展把 Mermaid 图渲染成 `<div class="mermaid-wrapper">` 结构
-- 其中的 `.mermaid-zoom-controls` 包含 4 个操作按钮
-- 本扩展通过 `markdown.previewScripts` 注入脚本，在已有工具栏上追加第 5 个按钮
-- 全屏用 fixed 定位的 modal overlay 实现（webview 沙箱不允许 `requestFullscreen()`）
+VS Code 的 `mermaid-markdown-features` 扩展把 Mermaid 渲染成 `<div class="mermaid-wrapper">` 结构。本扩展通过 `markdown.previewScripts` 注入脚本，在工具栏追加全屏按钮 + 双击监听，全屏时用 zoom layer 实现平滑缩放。
+
+## License
+
+MIT

@@ -50,6 +50,7 @@
 		bd.style.display = 'none';
 		topBar.style.display = 'none';
 		document.body.style.overflow = '';
+		if (_fsWatcher) { clearInterval(_fsWatcher); _fsWatcher = null; }
 	}
 
 	closeBtn.addEventListener('click', clean);
@@ -60,6 +61,12 @@
 
 	// ─── Zoom state ──────────────────────────────────────────────────────────────
 	var zoomState = null;
+	var _fsWatcher = null;
+
+	function getSvgOuter(wrapper) {
+		var svg = wrapper && wrapper.querySelector('svg');
+		return svg ? svg.outerHTML : '';
+	}
 
 	function applyZoom() {
 		if (!zoomState) return;
@@ -172,6 +179,51 @@
 		clone.addEventListener('dblclick', function () {
 			clean();
 		});
+
+		// ─── Auto-reload on diagram change ────────────────────────────────────
+		var origWrapper = wrapper;
+		var origIndex = Array.prototype.indexOf.call(document.querySelectorAll('.mermaid-wrapper'), wrapper);
+		var origSvgHash = getSvgOuter(wrapper);
+
+		clearInterval(_fsWatcher);
+		_fsWatcher = setInterval(function () {
+			var currentClone = document.getElementById('mermaid-fs');
+			if (!currentClone) {
+				clearInterval(_fsWatcher);
+				_fsWatcher = null;
+				return;
+			}
+
+			var currentHash = getSvgOuter(origWrapper);
+			var isStale = !document.body.contains(origWrapper) || currentHash !== origSvgHash;
+			if (!isStale) return;
+
+			// Diagram changed — find the replacement wrapper
+			var newWrapper;
+			if (document.body.contains(origWrapper)) {
+				// Same DOM element, content updated
+				newWrapper = origWrapper;
+			} else {
+				// Element was replaced — locate by original index
+				var wrappers = document.querySelectorAll('.mermaid-wrapper');
+				newWrapper = wrappers[origIndex] || wrappers[0];
+			}
+
+			if (!newWrapper) return;
+
+			var newSvg = newWrapper.querySelector('svg');
+			if (!newSvg || !zoomState || !zoomState.el) return;
+
+			var oldSvg = zoomState.el.querySelector('svg');
+			if (oldSvg) {
+				oldSvg.parentNode.replaceChild(newSvg.cloneNode(true), oldSvg);
+			}
+
+			// Update references for next poll
+			origWrapper = newWrapper;
+			origSvgHash = getSvgOuter(newWrapper);
+			origIndex = Array.prototype.indexOf.call(document.querySelectorAll('.mermaid-wrapper'), newWrapper);
+		}, 800);
 	}
 
 	// ─── Add fullscreen button ──────────────────────────────────────────────────

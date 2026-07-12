@@ -2,7 +2,7 @@
 	"name": "mermaid-fullscreen",
 	"displayName": "Mermaid Fullscreen",
 	"description": "Fullscreen button + double-click + trackpad pan/zoom for Mermaid diagrams in VS Code Markdown preview",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"publisher": "hiauhong",
 	"license": "MIT",
 	"repository": {

@@ -164,8 +164,8 @@
 		});
 		document.addEventListener('mousemove', function (e) {
 			if (!isDragging) return;
-			zoomState.dx = startDx + (e.clientX - dragStartX) / zoomState.scale;
-			zoomState.dy = startDy + (e.clientY - dragStartY) / zoomState.scale;
+			zoomState.dx = startDx + (e.clientX - dragStartX);
+			zoomState.dy = startDy + (e.clientY - dragStartY);
 			applyZoom();
 		});
 		document.addEventListener('mouseup', function () {

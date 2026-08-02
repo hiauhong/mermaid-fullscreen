@@ -4,6 +4,8 @@
 
 给 VS Code Markdown 预览里的 Mermaid 图加上**全屏查看**功能。
 
+> 🧪 **Vibecoding 项目**：本项目由 AI 辅助（vibecoding）快速构建，未经人工逐行审查，请谨慎用于生产环境。
+
 ## 功能
 
 - **工具栏按钮** ⛶ — Mermaid 图右上角 hover 出现

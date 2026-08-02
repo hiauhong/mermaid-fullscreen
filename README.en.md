@@ -2,6 +2,8 @@
 
 Add **fullscreen viewing** for Mermaid diagrams in VS Code Markdown preview.
 
+> 🧪 **Vibecoding project**: This project was quickly built with AI assistance (vibecoding) and has not been line-by-line reviewed by a human. Use with caution in production.
+
 ## Features
 
 - **Toolbar button** ⛶ — appears on hover at top-right of any Mermaid diagram

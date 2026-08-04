@@ -1,5 +1,7 @@
 # Mermaid Fullscreen for VS Code
 
+[![Vibe coded](https://img.shields.io/badge/vibe-coded-%23ff69b4?style=flat-square)](https://en.wikipedia.org/wiki/Vibe_coding)
+
 > 🇨🇳 中文版 · [English](./README.en.md)
 
 给 VS Code Markdown 预览里的 Mermaid 图加上**全屏查看**功能。

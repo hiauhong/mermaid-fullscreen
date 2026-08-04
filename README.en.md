@@ -1,5 +1,7 @@
 # Mermaid Fullscreen for VS Code
 
+[![Vibe coded](https://img.shields.io/badge/vibe-coded-%23ff69b4?style=flat-square)](https://en.wikipedia.org/wiki/Vibe_coding)
+
 Add **fullscreen viewing** for Mermaid diagrams in VS Code Markdown preview.
 
 > 🧪 **Vibecoding project**: This project was quickly built with AI assistance (vibecoding) and has not been line-by-line reviewed by a human. Use with caution in production.

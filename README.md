@@ -6,7 +6,7 @@
 
 给 VS Code Markdown 预览里的 Mermaid 图加上**全屏查看**功能。
 
-> 🎨 **Vibe coding 项目**：功能、测试与文档由 AI agent 协作产出（vibe coding），**未经人工逐行审查，请谨慎用于生产环境**。
+> 🤖 **Vibe coding 项目**：功能、测试与文档由 AI agent 协作产出（vibe coding），**未经人工逐行审查，请谨慎用于生产环境**。
 
 ## 功能
 

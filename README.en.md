@@ -4,7 +4,7 @@
 
 Add **fullscreen viewing** for Mermaid diagrams in VS Code Markdown preview.
 
-> 🎨 **Vibe coded project**: features, tests, and docs are produced in collaboration with an AI agent (vibe coding) and **have not been line-by-line reviewed — use with caution in production**.
+> 🤖 **Vibe coded project**: features, tests, and docs are produced in collaboration with an AI agent (vibe coding) and **have not been line-by-line reviewed — use with caution in production**.
 
 ## Features
 
